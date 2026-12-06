@@ -1,6 +1,5 @@
 The SQLite database stores Bible references, tags, notes, and sync metadata.
-The diagram shows relationships between application tables after all migrations. A
-relationship with an optional parent reflects a nullable reference column.
+The diagram shows relationships between the application tables.
 
 ```mermaid
 erDiagram
