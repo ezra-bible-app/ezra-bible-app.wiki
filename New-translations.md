@@ -1,5 +1,3 @@
-# New translations
-
 If you want to help with a new translation, these are the steps:
 
 1) Clone the repository. If you are not a project member yet you may need to fork first and then clone your fork.
