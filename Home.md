@@ -3,8 +3,6 @@ Welcome to the Ezra Bible App Developer Wiki. It covers the app's architecture a
 ## Pages
 
 - [Contributing](Contributing-to-Ezra-Bible-App)
-  - [New translations](New-translations)
-  - [Adding a cloud-sync provider](Adding-a-cloud-sync-provider)
 - [Build instructions](Build-instructions)
 - [Design](Design)
 - [Technology stack](Ezra-Bible-App-Technology)
