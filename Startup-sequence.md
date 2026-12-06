@@ -1,5 +1,3 @@
-# Startup sequence
-
 Ezra Bible App has platform-specific bootstrap steps for Electron and Cordova, followed by a shared frontend initialization sequence. In both cases the frontend is responsible for constructing the application UI, while the backend initializes SWORD, settings, and the database.
 
 For Cordova, the host project prepares the packaged app assets before runtime startup.
