@@ -1,5 +1,3 @@
-# Building on Linux
-
 ## Install dependencies
 
 The following dependencies are valid for Debian/Ubuntu based distributions. Ezra Bible App has been successfully built for other distributions as well (Linux Mint 18, Debian 10, OpenSuse, CentOS). To see how the dependencies look like for your distribution, have a look at these Docker files [here](https://github.com/ezra-bible-app/ezra-bible-app-docker/tree/master/docker).
