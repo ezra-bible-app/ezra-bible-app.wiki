@@ -22,9 +22,11 @@ Communication between the processes happens via IPC. The code that encapsulates 
 
 ### Cordova host application
 
-The Cordova app is maintained in a [separate host repository](https://github.com/ezra-bible-app/ezra-bible-app-cordova), which includes the main Ezra Bible App repository as the `ezra-bible-app` Git submodule. This keeps the application logic shared with the Electron app while the Cordova project owns its native platform configuration, plugins, and packaging.
+The Cordova app is maintained in a [separate host repository](https://github.com/ezra-project/ezra-project-cordova), which includes the main Ezra Bible App repository as the `ezra-bible-app` Git submodule. This keeps the application logic shared with the Electron app while the Cordova project owns its native platform configuration, plugins, and packaging.
 
 For a Cordova build, the main repository compiles its templates and bundles the frontend. A Cordova hook then copies the selected frontend assets into `www` for the WebView and the backend code, SQLite database file, and locales into `www/nodejs-project` for the Node.js runtime. The `nodejs-mobile-cordova` plugin starts that backend runtime; the Cordova platform adapter uses `cordova-bridge` to connect frontend requests to the shared backend IPC and initialization code. Platform-specific behavior is kept behind the shared platform helpers and Cordova adapter, while native capabilities and build settings remain in the host project.
+
+For the application startup flow on Electron and Cordova, see [Startup sequence](Startup-sequence.md).
 
 ### Controllers
 
