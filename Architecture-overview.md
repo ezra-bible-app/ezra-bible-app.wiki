@@ -10,7 +10,7 @@ flowchart TB
         direction LR
         UI[UI components<br/>and controllers]
         Markup[HTML, CSS<br/>and templates]
-        Events[Event controller<br/>publish and subscribe]
+        Events[Event controller]
         ClientIPC[Frontend IPC clients]
     end
     subgraph Backend
