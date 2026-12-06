@@ -2,57 +2,6 @@
 
 Ezra Bible App mostly uses plain, vanilla JavaScript in combination with some additional technology like jQuery, jQuery UI, Sequelize and the Pug template engine (see [here](https://github.com/ezra-bible-app/ezra-bible-app/wiki/Ezra-Bible-App-Technology) for a complete list of technologies). For performance reasons, it does not use a web framework like React or Angular. Nevertheless, the architecture is designed in a modular way and should make it easy for new developers.
 
-### Backend vs. Frontend
-
-The high-level architecture of Ezra Bible App is separated into two parts - backend and frontend. The backend contains all functionality that deals with persistence:
-
-* Interaction with node-sword-interface (SWORD)
-* Database access (SQLite)
-* Application settings
-
-Backend and frontend each run in separate processes:
-* On Electron the backend is contained in the Electron main process, while the frontend is running in the Electron renderer process (BrowserWindow).
-* On Cordova the backend is contained in the Node.js process (via [nodejs-mobile](https://code.janeasystems.com/nodejs-mobile)), while the frontend runs in Cordova's platform WebView.
-
-Communication between the processes happens via IPC. The code that encapsulates this communication can be found in `app/backend/ipc` and `app/frontend/ipc`.
-
-### Cordova host application
-
-The Cordova app is maintained in a [separate host repository](https://github.com/ezra-bible-app/ezra-bible-app-cordova), which includes the main Ezra Bible App repository as the `ezra-bible-app` Git submodule. This keeps the application logic shared with the Electron app while the Cordova project owns its native platform configuration, plugins, and packaging.
-
-For a Cordova build, the main repository compiles its templates and bundles the frontend. A Cordova hook then copies the selected frontend assets into `www` for the WebView and the backend code, SQLite database file, and locales into `www/nodejs-project` for the Node.js runtime. The `nodejs-mobile-cordova` plugin starts that backend runtime; the Cordova platform adapter uses `cordova-bridge` to connect frontend requests to the shared backend IPC and initialization code. Platform-specific behavior is kept behind the shared platform helpers and Cordova adapter, while native capabilities and build settings remain in the host project.
-
-For the application startup flow on Electron and Cordova, see [Startup sequence](Startup-sequence).
-
-### Controllers
-
-Controllers are classes that manage one or several (graphical) components and usually also interact with the Ezra Bible App backend (which gives access to the database, settings, etc.), e.g. the `TagsController` and `NotesController`.
-
-The most notable Controller is the `AppController`, which is responsible for initializing all other controllers and components.
-
-### Components
-
-Components are classes that usually represent one specific "graphical component" of the UI, e.g. the options menu or the book selection menu.
-
-### Events
-
-To decouple different parts of the frontend it is strongly recommended to emit events that other components or controllers can react to if they are subscribed.
-This [Pub/Sub pattern](https://en.wikipedia.org/wiki/Publish–subscribe_pattern) is implemented in `eventController`. All events must be documented in `app/frontend/event_types.js` to help with code completions inside the IDE.
-
-### Sequelize Models
-
-Sequelize (an object-oriented wrapper) is used to manage the interface to the (SQLite) database. Each database table is represented by one model. Besides the standard Sequelize API that is attached to every model, you find various custom querying functions in the models.
-
-### node-sword-interface
-
-To access SWORD modules, Ezra Bible App uses the [node-sword-interface](https://github.com/ezra-bible-app/node-sword-interface) library. This library is implemented in C++ and offers a simple, flat, facade style interface that wraps calls to the SWORD library.
-
-### Cloud sync design
-
-Shared cloud-sync settings use provider-neutral names. The default configuration retains corresponding legacy Dropbox-named keys so older app versions can still read and update them. On startup, legacy values (including deletions after the initial migration) take precedence; writes and deletes in the current version update both names. This compatibility does not synchronize simultaneous use by different app versions.
-
-For the integration steps and contracts for a new cloud-sync provider, see [Adding a cloud-sync provider](Adding-a-cloud-sync-provider).
-
 ### Application architecture diagram
 
 ```mermaid
@@ -112,3 +61,55 @@ cloud sync for the SQLite database, while the SWORD handler also uses cloud
 storage for module operations. Dropbox and Nextcloud are
 alternative cloud providers. Locales are packaged resources, while settings,
 the database and SWORD modules are maintained on the local system.
+
+### Backend vs. Frontend
+
+The high-level architecture of Ezra Bible App is separated into two parts - backend and frontend. The backend contains all functionality that deals with persistence:
+
+* Interaction with node-sword-interface (SWORD)
+* Database access (SQLite)
+* Application settings
+
+Backend and frontend each run in separate processes:
+* On Electron the backend is contained in the Electron main process, while the frontend is running in the Electron renderer process (BrowserWindow).
+* On Cordova the backend is contained in the Node.js process (via [nodejs-mobile](https://code.janeasystems.com/nodejs-mobile)), while the frontend runs in Cordova's platform WebView.
+
+Communication between the processes happens via IPC. The code that encapsulates this communication can be found in `app/backend/ipc` and `app/frontend/ipc`.
+
+### Cordova host application
+
+The Cordova app is maintained in a [separate host repository](https://github.com/ezra-bible-app/ezra-bible-app-cordova), which includes the main Ezra Bible App repository as the `ezra-bible-app` Git submodule. This keeps the application logic shared with the Electron app while the Cordova project owns its native platform configuration, plugins, and packaging.
+
+For a Cordova build, the main repository compiles its templates and bundles the frontend. A Cordova hook then copies the selected frontend assets into `www` for the WebView and the backend code, SQLite database file, and locales into `www/nodejs-project` for the Node.js runtime. The `nodejs-mobile-cordova` plugin starts that backend runtime; the Cordova platform adapter uses `cordova-bridge` to connect frontend requests to the shared backend IPC and initialization code. Platform-specific behavior is kept behind the shared platform helpers and Cordova adapter, while native capabilities and build settings remain in the host project.
+
+For the application startup flow on Electron and Cordova, see [Startup sequence](Startup-sequence).
+
+### Controllers
+
+Controllers are classes that manage one or several (graphical) components and usually also interact with the Ezra Bible App backend (which gives access to the database, settings, etc.), e.g. the `TagsController` and `NotesController`.
+
+The most notable Controller is the `AppController`, which is responsible for initializing all other controllers and components.
+
+### Components
+
+Components are classes that usually represent one specific "graphical component" of the UI, e.g. the options menu or the book selection menu.
+
+### Events
+
+To decouple different parts of the frontend it is strongly recommended to emit events that other components or controllers can react to if they are subscribed.
+This [Pub/Sub pattern](https://en.wikipedia.org/wiki/Publish–subscribe_pattern) is implemented in `eventController`. All events must be documented in `app/frontend/event_types.js` to help with code completions inside the IDE.
+
+### Sequelize Models
+
+Sequelize (an object-oriented wrapper) is used to manage the interface to the (SQLite) database. Each database table is represented by one model. Besides the standard Sequelize API that is attached to every model, you find various custom querying functions in the models.
+
+### node-sword-interface
+
+To access SWORD modules, Ezra Bible App uses the [node-sword-interface](https://github.com/ezra-bible-app/node-sword-interface) library. This library is implemented in C++ and offers a simple, flat, facade style interface that wraps calls to the SWORD library.
+
+### Cloud sync design
+
+Shared cloud-sync settings use provider-neutral names. The default configuration retains corresponding legacy Dropbox-named keys so older app versions can still read and update them. On startup, legacy values (including deletions after the initial migration) take precedence; writes and deletes in the current version update both names. This compatibility does not synchronize simultaneous use by different app versions.
+
+For the integration steps and contracts for a new cloud-sync provider, see [Adding a cloud-sync provider](Adding-a-cloud-sync-provider).
+
