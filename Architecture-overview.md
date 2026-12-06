@@ -28,9 +28,9 @@ flowchart TB
             Locales[Locale files]
         end
         subgraph External[External Services]
-            Dropbox[Dropbox storage]
-            Nextcloud[Nextcloud storage]
-            Repositories[SWORD repositories]
+            Dropbox[Dropbox]
+            Nextcloud[Nextcloud]
+            Repositories[SWORD repos]
         end
     end
     style Resources fill:none,stroke:none
