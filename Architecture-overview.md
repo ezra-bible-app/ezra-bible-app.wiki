@@ -14,7 +14,7 @@ flowchart TB
         ClientIPC[Frontend IPC clients]
     end
     subgraph Backend
-        Handlers[IPC handlers<br/>database, SWORD, general,<br/>settings and localization]
+        Handlers[Backend IPC handlers]
         Models[Sequelize models<br/>and database helper]
         SWORD[node-sword-interface<br/>and SWORD library]
         Sync[Cloud sync providers]
