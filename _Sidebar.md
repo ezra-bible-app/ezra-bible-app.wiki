@@ -1,1 +1,9 @@
-Custom sidebar
+- [Home](Home)
+- [Design](Design)
+  - [App layout](App-layout)
+  - [File structure](File-structure)
+  - [Database schema](Database-schema)
+  - [Startup sequence](Startup-sequence)
+- [Technology stack](Ezra-Bible-App-Technology)
+- [Adding a cloud-sync provider](Adding-a-cloud-sync-provider)
+- [Development over time](Ezra-Bible-App-%E2%80%90-Development-over-time)
