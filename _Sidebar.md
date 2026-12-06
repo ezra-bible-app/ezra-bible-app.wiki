@@ -1,5 +1,6 @@
 - [Home](Home)
 - [Contributing](Contributing-to-Ezra-Bible-App)
+  - [New translations](New-translations)
 - [Build instructions](Build-instructions)
   - [Windows](Build-instructions-Windows)
   - [Linux](Build-instructions-Linux)
