@@ -1,51 +1,9 @@
 The SQLite database stores Bible references, tags, notes, and sync metadata.
-The diagram shows the current application tables after all migrations. A
+The diagram shows relationships between application tables after all migrations. A
 relationship with an optional parent reflects a nullable reference column.
 
 ```mermaid
 erDiagram
-    BibleBooks {
-        INTEGER id PK
-    }
-    VerseReferences {
-        INTEGER id PK
-        INTEGER bibleBookId
-    }
-    Notes {
-        INTEGER id PK
-        INTEGER verseReferenceId
-        INTEGER noteFileId FK
-    }
-    NoteFiles {
-        INTEGER id PK
-    }
-    Tags {
-        INTEGER id PK
-        INTEGER bibleBookId
-        INTEGER noteFileId FK
-    }
-    TagNotes {
-        INTEGER id PK
-        INTEGER tagId FK
-    }
-    VerseTags {
-        INTEGER id PK
-        INTEGER verseReferenceId
-        INTEGER tagId
-    }
-    TagGroups {
-        INTEGER id PK
-    }
-    TagGroupMembers {
-        INTEGER id PK
-        INTEGER tagGroupId
-        INTEGER tagId
-    }
-    MetaRecords {
-        INTEGER id PK
-        DATETIME lastModifiedAt
-    }
-
     BibleBooks o|--o{ VerseReferences : contains
     VerseReferences o|--o{ Notes : has
     NoteFiles o|--o{ Notes : contains
@@ -57,9 +15,8 @@ erDiagram
     Tags o|--o{ TagGroupMembers : has
 ```
 
-Only relationship columns and primary keys are shown, except for the standalone
-`MetaRecords.lastModifiedAt` field. `Tags.bibleBookId` is a nullable
-column; it has no declared foreign key or Sequelize association.
+`Tags.bibleBookId` is a nullable column with no declared foreign key or
+Sequelize association.
 
 ## Constraints and conventions
 
