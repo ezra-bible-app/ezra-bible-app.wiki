@@ -6,14 +6,14 @@ Ezra Bible App mostly uses plain, vanilla JavaScript in combination with some ad
 
 ```mermaid
 flowchart TB
-    subgraph Frontend
+    subgraph Frontend: Electron/Cordova Webview
         direction LR
         UI[UI components<br/>and controllers]
         Markup[HTML, CSS<br/>and templates]
         Events[Event controller]
         ClientIPC[Frontend IPC clients]
     end
-    subgraph Backend
+    subgraph Backend: Node.js
         Handlers[Backend IPC handlers]
         Models[Sequelize models]
         SWORD[node-sword-interface]
