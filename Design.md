@@ -1,6 +1,6 @@
 Welcome to the Design documentation of Ezra Bible App!
 
-[File structure](https://github.com/ezra-bible-app/ezra-bible-app/wiki/File-structure) | [App layout](https://github.com/ezra-bible-app/ezra-bible-app/wiki/App-layout) | [Database schema](https://github.com/ezra-bible-app/ezra-bible-app/wiki/Database-schema) | [Startup sequence](Startup-sequence)
+[File structure](File-structure) | [App layout](App-layout) | [Database schema](Database-schema) | [Startup sequence](Startup-sequence)
 
 ## Architecture overview
 
