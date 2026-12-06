@@ -1,4 +1,8 @@
 - [Home](Home)
+- [Build instructions](Build-instructions)
+  - [Windows](Build-instructions-Windows)
+  - [Linux](Build-instructions-Linux)
+  - [macOS](Build-instructions-macOS)
 - [Design](Design)
   - [App layout](App-layout)
   - [File structure](File-structure)
