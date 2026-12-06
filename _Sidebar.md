@@ -6,6 +6,7 @@
   - [Linux](Build-instructions-Linux)
   - [macOS](Build-instructions-macOS)
 - [Design](Design)
+  - [Architecture overview](Architecture-overview)
   - [App layout](App-layout)
   - [File structure](File-structure)
   - [Database schema](Database-schema)
