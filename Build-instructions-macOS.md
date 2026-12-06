@@ -1,5 +1,3 @@
-# Building on macOS
-
 The following instructions have been verified on macOS _Big Sur_. The assumption is that commands are run in the _Terminal_ application.
 
 ## Install dependencies
