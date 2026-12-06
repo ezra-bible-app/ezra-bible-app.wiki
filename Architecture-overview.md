@@ -22,10 +22,10 @@ flowchart TB
     subgraph Resources[" "]
         direction LR
         subgraph LocalSystem[Local System]
-            SQLite[SQLite database]
+            SQLite[SQLite db]
             Modules[SWORD modules]
-            Config[Settings files]
-            Locales[Locale files]
+            Config[Settings]
+            Locales[Locales]
         end
         subgraph External[External Services]
             Dropbox[Dropbox]
