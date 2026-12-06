@@ -149,13 +149,3 @@ erDiagram
     Tag                       ||--o{    VerseTag            : has
     Tag                       }o--o{    TagGroup            : has
 ```
-
-<script>
-document.querySelectorAll('pre.lang-mermaid').forEach(function (source) {
-  const diagram = document.createElement('div');
-  diagram.className = 'mermaid';
-  diagram.textContent = source.textContent;
-  source.replaceWith(diagram);
-});
-</script>
-<script src="https://unpkg.com/mermaid@8.8.3/dist/mermaid.min.js"></script>
