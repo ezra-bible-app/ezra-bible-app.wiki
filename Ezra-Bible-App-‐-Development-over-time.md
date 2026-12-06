@@ -1,5 +1,3 @@
-# Ezra Bible App - Development over time
-
 This table shows the growth of the Ezra Bible App code base over time (only considering JavaScript).
 
 Version | Release Date | JavaScript Total | JavaScript Delta
