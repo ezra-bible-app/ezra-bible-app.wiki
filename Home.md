@@ -6,4 +6,4 @@ Welcome to the Ezra Bible App Developer Wiki. Here you find additional informati
 - [Design documentation](Design)
 - [API documentation](https://apidocs.ezrabibleapp.net)
 - [Adding a cloud-sync provider](Adding-a-cloud-sync-provider)
-- [Contributing](https://github.com/ezra-bible-app/ezra-bible-app/blob/master/CONTRIBUTING.md)
+- [Contributing](Contributing)

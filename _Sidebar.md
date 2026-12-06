@@ -1,4 +1,5 @@
 - [Home](Home)
+- [Contributing](Contributing)
 - [Build instructions](Build-instructions)
   - [Windows](Build-instructions-Windows)
   - [Linux](Build-instructions-Linux)
