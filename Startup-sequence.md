@@ -21,11 +21,18 @@ flowchart TD
     subgraph Cordova
         cordovaWebView[Load index.html in platform WebView]
         cordovaBootstrap[platform_init.js detects Cordova]
-        cordovaReady[Wait for deviceready and start Node.js runtime]
-        cordovaBridge[Initialize bridge and non-persistent IPC]
+        cordovaReady[Wait for deviceready]
+        cordovaStart[Start Node.js runtime with nodejs-mobile]
+        cordovaMain[cordova_main.js: Main.init loads bridge, registers lifecycle events, and initializes non-persistent IPC]
+        cordovaFrontend[Frontend runtime callback initializes i18n and checks storage permission if required]
         cordovaPersistent[Initialize persistent backend: settings and SWORD]
         cordovaDatabase[Initialize database]
-        cordovaWebView --> cordovaBootstrap --> cordovaReady --> cordovaBridge --> cordovaPersistent --> cordovaDatabase
+        cordovaWebView --> cordovaBootstrap --> cordovaReady --> cordovaStart
+        cordovaStart --> cordovaMain
+        cordovaStart --> cordovaFrontend
+        cordovaMain --> cordovaPersistent
+        cordovaFrontend --> cordovaPersistent
+        cordovaPersistent --> cordovaDatabase
     end
 
     runtime -->|Electron| electronMain
@@ -52,13 +59,14 @@ flowchart TD
 1. The separate [Cordova host project](https://github.com/ezra-project/ezra-project-cordova) prepares the WebView assets and the Node.js backend files from the main app repository.
 2. Cordova loads `index.html`; `initPlatform()` identifies the platform WebView and loads the bundled `dist/ezra_init.js`.
 3. On the page `load` event, `ezra_init.js` creates the Cordova platform adapter. The adapter waits for Cordova's `deviceready` event before starting the Node.js runtime through `nodejs-mobile-cordova`.
-4. `cordova_main.js` loads `cordova-bridge`, registers app lifecycle events, and initializes non-persistent IPC. The frontend initializes i18n while the backend is starting.
-5. On Android versions below 11, startup checks for external-storage permission before continuing. Once persistence can be used, the frontend requests persistent backend initialization: settings and SWORD are initialized first, followed by the database. iOS and Android 11 or later proceed without that older-Android permission step.
-6. The Cordova adapter passes the database initialization result into the same shared frontend startup sequence used by Electron.
+4. The Node.js runtime executes a startup script that requires `cordova_main.js`, creates its `Main` instance, and calls `Main.init()`. This is the backend entry point on Cordova: it loads `cordova-bridge`, makes the bridge available to the backend IPC code, registers pause/resume lifecycle handlers, and initializes non-persistent IPC handlers that are safe to start before storage is ready.
+5. After the Node.js runtime reports that it started, the frontend initializes i18n and checks Android storage permission when needed. Android versions below 11 require external-storage permission before persistent storage can be used; iOS and Android 11 or later continue without that permission step.
+6. Once storage is available, the frontend calls `Main.initPersistentIpc()` through the bridge. This initializes persistent settings and SWORD in the Node.js backend. A subsequent call to `Main.initDatabase()` initializes the database and returns its result to the frontend.
+7. The Cordova adapter passes the database initialization result into the same shared frontend startup sequence used by Electron.
 
 ## Shared frontend initialization
 
-`Startup.initApplication()` waits for an initial rendered frame. Electron then initializes its backend through IPC; Cordova has already done so through its platform adapter. The shared flow then:
+`Startup.initApplication()` waits for an initial rendered frame. Electron initializes its backend through IPC from this method; Cordova's adapter has already started the backend, initialized SWORD and settings, and initialized the database through `cordova_main.js`. The shared flow then:
 
 1. Creates the frontend IPC clients and preloads settings and cached HTML.
 2. Initializes the locale, loads the HTML fragments, applies platform-specific setup, and localizes the document.
@@ -72,5 +80,5 @@ This sequence describes a cold start. Cordova pause/resume and Electron window r
 - Electron process and window startup: `main.js`
 - HTML and platform bootstrap: `index.html`, `app/frontend/platform_init.js`, `app/frontend/ezra_init.js`
 - Shared frontend startup: `app/frontend/startup.js`, `app/frontend/controllers/app_controller.js`
-- Cordova frontend and backend startup: `app/frontend/platform/cordova_platform.js`, `cordova_main.js`
+- Cordova frontend and backend startup: `app/frontend/platform/cordova_platform.js`, `cordova_main.js` (`Main.init()`, persistent IPC and database entry points)
 - Backend IPC and database initialization: `app/backend/ipc/ipc.js`, `app/backend/ipc/ipc_db_handler.js`
