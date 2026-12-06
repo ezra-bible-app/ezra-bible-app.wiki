@@ -1,5 +1,3 @@
-# Building on Windows
-
 On Windows Ezra Bible App is built using a pre-built SWORD library from the repository [sword-build-win32](https://github.com/ezra-bible-app/sword-build-win32) to ease the build process. After having cloned the Ezra Bible App sources the build process can be simply invoked using the command `npm run build-win`.
 
 ## Setup and build
