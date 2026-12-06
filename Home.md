@@ -1,4 +1,4 @@
-Welcome to the Ezra Bible App Developer Wiki. Here you find additional information on how to do certain development tasks.
+Welcome to the Ezra Bible App Developer Wiki. Here you find additional information about the design of the app and how to do certain development tasks.
 
 - [Build instructions](https://github.com/ezra-bible-app/ezra-bible-app/blob/master/BUILD.md)
 - [Technology stack](Ezra-Bible-App-Technology)
