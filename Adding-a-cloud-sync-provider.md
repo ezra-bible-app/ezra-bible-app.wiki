@@ -1,5 +1,3 @@
-# Adding a cloud-sync provider
-
 This guide describes the current integration points for adding a cloud storage
 provider to Ezra Bible App. Dropbox and Nextcloud are useful reference
 implementations. A provider must support both database synchronization and
