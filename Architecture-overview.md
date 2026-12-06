@@ -53,6 +53,66 @@ Shared cloud-sync settings use provider-neutral names. The default configuration
 
 For the integration steps and contracts for a new cloud-sync provider, see [Adding a cloud-sync provider](Adding-a-cloud-sync-provider).
 
+### Application architecture diagram
+
+```mermaid
+flowchart TB
+    subgraph Frontend
+        direction LR
+        UI[UI components<br/>and controllers]
+        Markup[HTML, CSS<br/>and templates]
+        Events[Event controller<br/>publish and subscribe]
+        ClientIPC[Frontend IPC clients]
+    end
+    subgraph Backend
+        Handlers[IPC handlers<br/>database, SWORD, general,<br/>settings and localization]
+        Models[Sequelize models<br/>and database helper]
+        SWORD[node-sword-interface<br/>and SWORD library]
+        Sync[Cloud sync providers]
+    end
+    subgraph Resources[" "]
+        direction LR
+        subgraph LocalSystem[Local System]
+            SQLite[SQLite database]
+            Modules[Installed SWORD modules]
+            Config[Settings files]
+            Locales[Locale files]
+        end
+        subgraph External[External Services]
+            Dropbox[Dropbox storage]
+            Nextcloud[Nextcloud storage]
+            Repositories[SWORD module repositories]
+        end
+    end
+    style Resources fill:none,stroke:none
+
+    UI --> Markup
+    UI <--> Events
+    UI --> ClientIPC
+    ClientIPC -- IPC --> Handlers
+    Handlers --> Models
+    Models --> SQLite
+    Handlers --> SWORD
+    SWORD --> Modules
+    SWORD --> Repositories
+    Handlers --> Config
+    Handlers --> Locales
+    Handlers --> Sync
+    Sync --> Dropbox
+    Sync --> Nextcloud
+    Sync --> SQLite
+    Handlers -. database and sync events .-> UI
+```
+
+The diagram groups related responsibilities rather than showing every class or
+call. The frontend runs in an Electron renderer or Cordova WebView; the backend
+runs in the Electron main process or the Cordova Node.js process. IPC uses
+Electron IPC or the Cordova bridge respectively. The database handler uses
+cloud sync for the SQLite database, while the SWORD handler also uses cloud
+storage for module operations. Dropbox and Nextcloud are
+alternative cloud providers. Locales are packaged resources, while settings,
+the database and SWORD modules are maintained on the local system.
+
 ### The big picture
 
 ```mermaid
