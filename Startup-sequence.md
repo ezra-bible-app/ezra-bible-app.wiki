@@ -6,43 +6,12 @@ For Cordova, the host project prepares the packaged app assets before runtime st
 
 ```mermaid
 flowchart TD
-    launch([Launch])
-    launch --> runtime{Runtime}
-
-    subgraph Electron
-        electronMain[main.js initializes Electron]
-        electronReady[Electron ready: create window and load index.html]
-        electronBootstrap[platform_init.js detects Electron]
-        electronEntry[ezra_init.js calls Startup.initApplication]
-        electronBackend[Main-process IPC initializes settings, SWORD, and database]
-        electronMain --> electronReady --> electronBootstrap --> electronEntry --> electronBackend
-    end
-
-    subgraph Cordova
-        cordovaWebView[Load index.html in platform WebView]
-        cordovaBootstrap[platform_init.js detects Cordova]
-        cordovaReady[Wait for deviceready]
-        cordovaStart[Start Node.js runtime with nodejs-mobile]
-        cordovaMain[cordova_main.js: Main.init loads bridge, registers lifecycle events, and initializes non-persistent IPC]
-        cordovaFrontend[Frontend runtime callback initializes i18n and checks storage permission if required]
-        cordovaPersistent[Initialize persistent backend: settings and SWORD]
-        cordovaDatabase[Initialize database]
-        cordovaWebView --> cordovaBootstrap --> cordovaReady --> cordovaStart
-        cordovaStart --> cordovaMain
-        cordovaStart --> cordovaFrontend
-        cordovaMain --> cordovaPersistent
-        cordovaFrontend --> cordovaPersistent
-        cordovaPersistent --> cordovaDatabase
-    end
-
-    runtime -->|Electron| electronMain
-    runtime -->|Cordova| cordovaWebView
-    electronBackend --> common[Shared frontend startup]
-    cordovaDatabase --> common
-    common --> setup[Initialize IPC clients, settings and locale; load HTML]
-    setup --> controllers[Initialize controllers, options, and UI]
-    controllers --> content[Reveal content; load saved settings and initialize cloud sync]
-    content --> complete[Run startup checks and publish completion event]
+    launch([Launch]) --> platform{Platform}
+    platform -->|Electron| electron[Start Electron window and backend]
+    platform -->|Cordova| cordova[Start WebView and Node.js backend]
+    electron --> shared[Initialize shared frontend and UI]
+    cordova --> shared
+    shared --> ready([App ready])
 ```
 
 ## Electron
