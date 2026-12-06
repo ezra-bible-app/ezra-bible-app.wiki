@@ -112,27 +112,3 @@ cloud sync for the SQLite database, while the SWORD handler also uses cloud
 storage for module operations. Dropbox and Nextcloud are
 alternative cloud providers. Locales are packaged resources, while settings,
 the database and SWORD modules are maintained on the local system.
-
-### The big picture
-
-```mermaid
-erDiagram
-    frontend                  }|--|{    backend                   : communicate-via-IPC
-    frontend                  }|--|{    Startup                   : contains
-    Startup                   }|--||    HTML-Component            : loads
-    Startup                   }|--|{    AppController             : initializes
-    AppController             }|--||    Component-or-Controller   : initializes
-    HTML-Component            }|--||    DOM                       : is-part-of
-    Component-or-Controller   }|--|{    HTML-Component            : modifies
-    Component-or-Controller   }|--|{    JS-Event                  : handles
-    Component-or-Controller   }|--|{    Application-Event         : handles
-    backend                   }|--|{    IpcNsiHandler             : contains
-    backend                   }|--|{    IpcSettingsHandler        : contains
-    backend                   }|--|{    IpcDbHandler              : contains
-    IpcNsiHandler             ||--|{    node-sword-interface      : uses
-    node-sword-interface      ||--||    SWORD-Engine              : wraps
-    IpcSettingsHandler        }|--||    conf                      : uses
-    conf                      ||--||    Settings-JSON-File        : manages
-    IpcDbHandler              }|--|{    Sequelize-Model           : uses
-    Sequelize-Model           ||--||    SQLite-DB-Table            : maps
-```
