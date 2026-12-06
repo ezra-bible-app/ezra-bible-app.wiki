@@ -1,5 +1,3 @@
-# Build instructions
-
 Build setup and packaging differ by desktop platform. Select the corresponding guide:
 
 - [Windows](Build-instructions-Windows)
