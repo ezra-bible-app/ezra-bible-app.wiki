@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Contributing](Contributing-to-Ezra-Bible-App)
   - [New translations](New-translations)
+  - [Adding a cloud-sync provider](Adding-a-cloud-sync-provider)
 - [Build instructions](Build-instructions)
   - [Windows](Build-instructions-Windows)
   - [Linux](Build-instructions-Linux)
@@ -12,5 +13,4 @@
   - [File structure](File-structure)
   - [App layout](App-layout)
 - [Technology stack](Ezra-Bible-App-Technology)
-- [Adding a cloud-sync provider](Adding-a-cloud-sync-provider)
 - [Development over time](Ezra-Bible-App-%E2%80%90-Development-over-time)
