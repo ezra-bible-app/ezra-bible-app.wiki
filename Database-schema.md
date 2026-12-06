@@ -14,9 +14,6 @@ erDiagram
     Tags o|--o{ TagGroupMembers : has
 ```
 
-`Tags.bibleBookId` is a nullable column with no declared foreign key or
-Sequelize association.
-
 ## Constraints and conventions
 
 - `Notes.noteFileId` and `Tags.noteFileId` reference `NoteFiles`; deleting a
