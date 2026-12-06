@@ -23,14 +23,14 @@ flowchart TB
         direction LR
         subgraph LocalSystem[Local System]
             SQLite[SQLite database]
-            Modules[Installed SWORD modules]
+            Modules[SWORD modules]
             Config[Settings files]
             Locales[Locale files]
         end
         subgraph External[External Services]
             Dropbox[Dropbox storage]
             Nextcloud[Nextcloud storage]
-            Repositories[SWORD module repositories]
+            Repositories[SWORD repositories]
         end
     end
     style Resources fill:none,stroke:none
