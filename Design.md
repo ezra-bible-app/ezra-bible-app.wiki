@@ -1,5 +1,3 @@
-# Design
-
 This section describes Ezra Bible App's architecture, runtime startup, data model, source layout, and user interface structure. The app uses shared JavaScript application logic across Electron and Cordova, with platform-specific hosts and a modular frontend/backend design.
 
 ## Outline
