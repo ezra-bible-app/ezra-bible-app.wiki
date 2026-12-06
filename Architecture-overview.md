@@ -16,7 +16,7 @@ flowchart TB
     subgraph Backend
         Handlers[Backend IPC handlers]
         Models[Sequelize models<br/>and database helper]
-        SWORD[node-sword-interface<br/>and SWORD library]
+        SWORD[node-sword-interface]
         Sync[Cloud sync providers]
     end
     subgraph Resources[" "]
